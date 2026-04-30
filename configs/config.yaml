@@ -1,0 +1,60 @@
+# Paths below are relative to the project root unless absolute.
+
+extract:
+  clean_bags_dir: "data/bags/clean"
+  anomaly_bags_dir: "data/bags/anom"
+  clean_raw_csv: "data/raw/clean/commands_clean_raw.csv"
+  anomaly_raw_dir: "data/raw/anom"
+  typestore: "ROS2_JAZZY"
+
+preprocess:
+  clean_raw_csv: "data/raw/clean/commands_clean_raw.csv"
+  anomaly_raw_glob: "data/raw/anom/*_cmd_vel.csv"
+  processed_clean_csv: "data/processed/clean/commands_clean_processed.csv"
+  processed_anomaly_csv: "data/processed/anom/commands_anomaly_processed.csv"
+
+label:
+  processed_clean_csv: "data/processed/clean/commands_clean_processed.csv"
+  processed_anomaly_csv: "data/processed/anom/commands_anomaly_processed.csv"
+  labeled_clean_csv: "data/labeled/clean/commands_clean_labeled.csv"
+  labeled_anomaly_csv: "data/labeled/anom/commands_anom_labeled.csv"
+  labeled_combined_csv: "data/labeled/commands_combined_labeled.csv"
+
+data:
+  input_csv: "data/labeled/commands_combined_labeled.csv"
+  output_dir: "results/run1"
+  feature_columns:
+    - "linear_x"
+    - "angular_z"
+    - "dt_ms"
+    - "linear_x_delta"
+    - "angular_z_delta"
+    - "linear_x_rate"
+    - "angular_z_rate"
+    - "linear_x_accel"
+    - "angular_z_accel"
+    - "linear_x_jerk"
+    - "angular_z_jerk"
+    - "velocity_magnitude"
+    - "lin_ang_coupling"
+  label_column: "is_anomaly"
+  timestamp_column: "timestamp_ns"
+  sequence_length: 30
+  stride: 5
+  train_ratio: 0.7
+  val_ratio: 0.15
+  normalize: true
+
+train:
+  epochs: 60
+  batch_size: 64
+  lr: 0.001
+  hidden_size: 48
+  latent_size: 12
+  num_layers: 1
+  dropout: 0.0
+  threshold_quantile: 0.92
+  diff_loss_weight: 0.15
+  diff_error_weight: 0.15
+  seed: 42
+  device: "cuda"
